@@ -1,0 +1,77 @@
+{
+  "pipes": {
+    "forkedJvmArgs": [
+      "-Xmx4g",
+      "-Dtika.pipes.cacheMemoryBudgetBytes=1073741824"
+    ]
+  },
+  "pipes-reporters": {
+    "file-system-jsonl-reporter": {
+      "path": "${env:TIKA_EXTRACTS}/.run-info/crashes-batch.jsonl",
+      "includes": [
+        "OOM",
+        "TIMEOUT",
+        "UNSPECIFIED_CRASH",
+        "FAILED_TO_INITIALIZE",
+        "FETCHER_INITIALIZATION_EXCEPTION",
+        "EMITTER_INITIALIZATION_EXCEPTION",
+        "CLIENT_UNAVAILABLE_WITHIN_MS",
+        "FETCH_EXCEPTION",
+        "EMIT_EXCEPTION",
+        "FETCHER_NOT_FOUND",
+        "EMITTER_NOT_FOUND",
+        "PAYLOAD_LIMIT_EXCEEDED"
+      ],
+      "onExists": "EXCEPTION",
+      "maxMessageLength": 4096
+    }
+  },
+  "parse-context": {
+    "commons-digester-factory": {
+      "digests": [
+        {
+          "algorithm": "MD5"
+        }
+      ]
+    }
+  },
+  "content-handler-factory": {
+    "basic-content-handler-factory": {
+      "type": "MARKDOWN"
+    }
+  },
+  "emitters": {
+    "fse": {
+      "file-system-emitter": {
+        "basePath": "EMITTER_BASE_PATH",
+        "fileExtension": "json",
+        "onExists": "EXCEPTION",
+        "compression": "GZIP"
+      }
+    }
+  },
+  "parsers": [
+    {
+      "default-parser": {}
+    },
+    {
+      "pdf-parser": {
+        "extractActions": true,
+        "extractInlineImages": false,
+        "parseIncrementalUpdates": false
+      }
+    },
+    {
+      "ooxml-parser": {
+        "includeDeletedContent": true,
+        "includeMoveFromContent": true,
+        "extractMacros": true
+      }
+    },
+    {
+      "office-parser": {
+        "extractMacros": true
+      }
+    }
+  ]
+}

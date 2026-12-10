@@ -1,0 +1,9 @@
+# corpus files, extracts and tika-eval output never go in the repo
+*.zip
+*.7z
+*.json.gz
+*.mv.db
+*.mv.db.gz
+reports-*/
+venv/
+__pycache__/
