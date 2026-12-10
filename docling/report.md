@@ -2,6 +2,8 @@
 
 December 2026
 
+*Runs, scripts and report drafted with Claude (Anthropic's Claude Opus 5.5, in Claude Code); study design, configuration choices and review by [@tballison](https://github.com/tballison). Corrections and questions welcome: please [open an issue](https://github.com/tballison/extraction-bakeoff/issues).*
+
 ## TL;DR
 
 Tika and docling are built for different jobs, and each shows its strengths here. Tika is built for breadth: it detects well over a thousand file types and extracts text from hundreds of them, including what is inside attachments and archives. Docling is built for fidelity on PDFs: its Heron layout model and TableFormer table-structure model recover a PDF's reading order, headings and tables. It also transcribes audio and video through its integration of OpenAI's open-source Whisper speech-recognition model. 

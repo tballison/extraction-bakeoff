@@ -7,6 +7,8 @@ Comparisons of text-extraction tools against Apache Tika, scored with
 | --- | --- | --- |
 | Tika vs docling | Dec 2026 | [docling/](docling/), [report](docling/report.md) |
 
+Runs, scripts and report drafted with Claude (Anthropic's Claude Opus 5.5, in Claude Code); study design, configuration choices and review by [@tballison](https://github.com/tballison). Corrections and questions welcome: please [open an issue](https://github.com/tballison/extraction-bakeoff/issues).
+
 Layout:
 
 - `data/` – the file lists that define each sample (no documents; see [data/README.md](data/README.md))
