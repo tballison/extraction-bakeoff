@@ -13,7 +13,7 @@ On a random 20,000-file sample of the Tika regression corpus, scored only on sea
 **To be clear about the framing**: this is Tika's corpus, scored with Tika's evaluation tool, for Tika's use case of bulk text extraction for search. Docling is designed for a different job, faithful conversion of documents and especially PDFs, and much of what it does well is invisible to this measure. This is not a critique of docling; the aim is to learn where each tool fits and what each project can borrow from the other.
 
 - **More text from Tika.** Docling extracts 13% fewer distinct dictionary words from the main file than Tika (4.62M vs 5.30M). Per file, Tika has more on 2,587 files and docling on 535; 12,423 are within 10%.
-- **Docling relies on file extensions for some formats.** It recognizes PDF, docx, doc and HTML from their contents, but xlsx, plain text, email and audio/video files mostly fail without the right extension. Half the sample (10,310 files, mostly web-crawl files stored under hash names) has no extension. To give docling the benefit of the doubt, we added the extension matching Tika's detected type to 7,849 of those files before passing them to docling, as if they had been correctly named. The rest are types docling has no format for.
+- **File-type detection is a weak spot for docling, especially without file extensions.** Docling picks its parser mostly from the extension. It recognizes PDF, docx, doc and HTML from their contents, but xlsx, plain text, email and audio/video files fail without the right extension: on 521 extension-less pilot files, docling read 326 as they were and 382 once they were named correctly. It also misdetects some files outright, reading 26 kmz files and 44 zips as docx and mbox as CSV. Half this sample (10,310 files, mostly web-crawl files stored under hash names) has no extension. To give docling the benefit of the doubt, we added the extension matching Tika's detected type to 7,849 of those files before passing them to docling, as if they had been correctly named. The rest are types docling has no format for.
 - **The gap holds without that help.** On the 9,680 files that kept their original names, docling ran with no input from Tika and still extracts 10% fewer distinct words.
 - **Coverage.** Docling produced text for 14,359 of 20,000 files. It refused 5,018 (gzip, generic XML, RSS/Atom, PostScript and others) and crashed on 121 (74 timeouts, 47 out-of-memory), almost all PDFs. Tika crashed on none.
 - **Attachments and embedded files.** Tika's text from attachments and archive members is 4.9× its main-file text, 96% of it from gzip, xz and zip archives. Within documents, embedded objects add 285% to PowerPoint text. Docling reads zip members but no other archives or attachments, and has no mailbox (mbox, PST) support (see Attachments and embedded files).
@@ -252,6 +252,18 @@ Each tool has clear wins. Tika's come from breadth: charsets, rare formats, embe
 **PDFs where Tika got almost nothing.** 23 PDFs have at least 200 characters from docling and less than a tenth of that from Tika. All are scans, and each comes down to one of three OCR gaps in Tika:
 
 - **Thin text layer (14):** each page carries a small real text layer (a scanner stamp, a running header, a clipping-service banner) of 14–188 characters. That is above the 10-character threshold of Tika's default OCR rule, so Tika never OCRs the scanned page. Docling OCRs the picture regions on every page.
+
+    The clearest cases sit just over the threshold. The only text layer on each page is a stamp, and forcing OCR on the rendered page (Tesseract, English) recovers the scan:
+
+    | File | Text layer on each page | Chars/page | Tika chars | docling chars |
+    | --- | --- | --- | --- | --- |
+    | `commoncrawl3/DG/DGMJ6KE45HBHQJRTCCHDXRY6IDL2UBTG` | "Scanned with CamScanner" | 23 | 55 | 1,066 |
+    | `commoncrawl3/C2/C2L2UFBGZFIBT56LCUSXXJQ23ARHGZE2` | "Scanned with CamScanner" (Hindi scan; garbled on both sides without a Hindi OCR model) | 23 | 104 | 1,800 |
+    | `commoncrawl3/SU/SUSOLGOYXHTQCBNAIRH3QPPTDMTDCNIP` | "PRESSESPIEGEL" on page 2 | 14 | 189 | 2,629 |
+    | `commoncrawl3_refetched/EQ/EQJXIHJAV47KNSH622VJKL5PPCZSAFMY` | "2 / 5 Phoca PDF" page footer | 15 | 594 | 11,937 |
+    | `commoncrawl3_refetched/6R/6RCDF4O5C3CV3K4M2SJT6FR6LCX4KFHZ` | press-clipping header ("Data, Pagina, Foglio" and a date) on 26 of 27 pages | 28–35 | 4,017 | 72,579 |
+
+    "Scanned with CamScanner" alone is enough to switch off OCR for every page a phone scanning app stamps.
 - **JPEG 2000 scans (6):** the page images are JPEG 2000. Tika cannot ship the JPEG 2000 decoder for license reasons (LEGAL-195) and this run did not add it, so PDFBox renders blank pages and Tesseract reads nothing. Tika still counts the pages as OCR'd and records no warning. Rendered with pdfium, Tesseract reads all six.
 - **Page too large to render (3):** at 300 dpi the page exceeds Tika's 100M-pixel rendering limit, so Tika skips OCR for that page instead of rendering at a lower resolution.
 
@@ -361,7 +373,7 @@ This bakeoff points to concrete work on the Tika side: two capabilities to borro
 
 ## Reproduction
 
-The 20,000 files are a random sample of the Apache Tika regression corpus (web crawls, govdocs1, bug-tracker attachments). The file list, the scripts and the Tika configuration are in the [extraction-bakeoff](https://github.com/tballison/extraction-bakeoff) repository. The files themselves are a [password-protected zip](https://drive.google.com/file/d/1CqTUtt8wNewUKFUMxyhjlff5Jmo4MuYD/view?usp=sharing) (8 GB); please get in touch for the password. The corpus deliberately includes malformed and possibly malicious files, so handle it only in an isolated environment. The method can be rerun on any file collection with the steps below.
+The 20,000 files are a random sample of the Apache Tika regression corpus (web crawls, govdocs1, bug-tracker attachments). The file list, the scripts and the Tika configuration are in the [extraction-bakeoff](https://github.com/tballison/extraction-bakeoff) repository. The files themselves are a [password-protected zip](https://drive.google.com/file/d/1CqTUtt8wNewUKFUMxyhjlff5Jmo4MuYD/view?usp=sharing) (8 GB); [open an issue](https://github.com/tballison/extraction-bakeoff/issues) for the password. The corpus deliberately includes malformed and possibly malicious files, so handle it only in an isolated environment. The method can be rerun on any file collection with the steps below.
 
 1. Run Tika batch (tika-app 4.3.0-SNAPSHOT) with the parser configuration in Setup, the markdown handler, and Tesseract on the PATH.
 2. From Tika's extracts, build extension hints (relative path and detected MIME type) for files that have no extension.

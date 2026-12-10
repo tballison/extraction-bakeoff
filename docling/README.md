@@ -1,10 +1,19 @@
 # Tika vs docling (December 2026)
 
 Retrieval-focused comparison: how much searchable text each tool recovers from 20,000 random files
-(`../data/sample20k.txt`), scored with tika-eval Compare. Structure (reading order, tables,
+(see Data below), scored with tika-eval Compare. Structure (reading order, tables,
 headings) is not scored.
 
 Results: [report.md](report.md).
+
+## Data
+
+The 20,000 files are listed in [`../data/sample20k.txt`](../data/sample20k.txt). The files themselves are a
+password-protected zip (8 GB) on
+[Google Drive](https://drive.google.com/file/d/1CqTUtt8wNewUKFUMxyhjlff5Jmo4MuYD/view?usp=sharing);
+[open an issue](https://github.com/tballison/extraction-bakeoff/issues) for the password. The corpus
+deliberately contains malformed and possibly malicious files; see [`../data/README.md`](../data/README.md)
+before opening it.
 
 ## Versions
 

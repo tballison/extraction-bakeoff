@@ -13,6 +13,6 @@ Tika regression corpus:
 
 The files are in a password-protected zip (8 GB) on
 [Google Drive](https://drive.google.com/file/d/1CqTUtt8wNewUKFUMxyhjlff5Jmo4MuYD/view?usp=sharing);
-please get in touch for the password. The corpus
+[open an issue](https://github.com/tballison/extraction-bakeoff/issues) for the password. The corpus
 deliberately contains malformed and hostile files (decompression bombs, parser crashers), and some
 bug-tracker attachments may be malicious. Handle it only in an isolated environment.
