@@ -9,11 +9,12 @@ Results: [report.md](report.md).
 ## Data
 
 The 20,000 files are listed in [`../data/sample20k.txt`](../data/sample20k.txt). The files themselves are a
-password-protected zip (8 GB) on
-[Google Drive](https://drive.google.com/file/d/1CqTUtt8wNewUKFUMxyhjlff5Jmo4MuYD/view?usp=sharing);
-[open an issue](https://github.com/tballison/extraction-bakeoff/issues) for the password. The corpus
-deliberately contains malformed and possibly malicious files; see [`../data/README.md`](../data/README.md)
-before opening it.
+zip (8 GB) on [Google Drive](https://drive.google.com/file/d/1CqTUtt8wNewUKFUMxyhjlff5Jmo4MuYD/view?usp=sharing), password `tika-bakeoff-2026`.
+
+> [!WARNING]
+> The corpus deliberately contains malformed and hostile files (decompression bombs, parser
+> crashers), and some files may be real malware. Read [`../data/README.md`](../data/README.md) before
+> downloading, and handle the files only in an isolated environment.
 
 ## Versions
 
