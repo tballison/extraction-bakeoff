@@ -76,33 +76,45 @@ Docling returned text for 72% of files (14,359 of 20,000). Tika returned an extr
 
 "Main file only" means the text each tool returns for the file itself, without text from its attachments, archive members or embedded objects: Tika's container record against docling's single record. One exception: for zip files, docling puts the members' text in that record, while Tika keeps it in separate records. Embedded content is compared in Attachments and embedded files.
 
-Docling recovers 13% fewer distinct words than Tika from the main file: 4.62M vs 5.30M unique common tokens over 19,990 scored files. Per file, Tika has more on 2,587 and docling on 535; 12,423 are tied and 4,445 are empty on both sides.
+**What docling was given.** This is the main run, in which docling saw every file it could read under a usable name. 9,680 files kept their original extension. For 7,849 files stored without one, we added the extension of Tika's detected type. The other 2,461 extension-less files are types docling has no format for, and went in as they were.
 
-The 9,680 files that kept their original extension show docling with no Tika input at all: Tika 2.61M vs docling 2.35M (−10%), Tika more on 976 files, docling on 189.
+**Without the added extensions, docling does noticeably worse.** We did not rerun all 20,000 files without them, but a 521-file pilot of extension-less files ran both ways: docling read 382 files with the extension and 326 without. xlsx (17 of 17 vs 0), plain text (13 of 13 vs 1) and mp4/webm (14 of 14 vs 0) fail outright without an extension; PDF, docx, doc and HTML are unaffected. A docling-only deployment on hash-named files would see the lower numbers. See File-type detection.
 
-| Tika-detected type | Files | Tika (K unique tokens) | docling (K) | Tie | Tika more | docling more |
-| --- | --- | --- | --- | --- | --- | --- |
-| PDF | 3,133 | 1,610 | 1,383 | 2,614 | 353 | 140 |
-| doc | 2,635 | 1,301 | 1,282 | 2,503 | 102 | 7 |
-| xls | 1,348 | 269 | 250 | 1,196 | 98 | 28 |
-| docx | 1,299 | 473 | 454 | 1,216 | 52 | 1 |
-| ppt | 959 | 307 | 267 | 752 | 192 | 4 |
-| html | 631 | 169 | 157 | 468 | 131 | 21 |
-| text/plain | 511 | 93 | 70 | 395 | 60 | 5 |
-| xhtml | 460 | 118 | 108 | 335 | 113 | 10 |
-| odt | 437 | 92 | 82 | 357 | 19 | 2 |
-| xlsx | 434 | 92 | 79 | 367 | 46 | 6 |
-| zip | 397 | 2 | 55 | 185 | 14 | 131 |
-| rtf | 396 | 168 | 141 | 313 | 74 | 3 |
-| generic XML | 356 | 28 | 0 | 60 | 146 | 0 |
-| ods | 229 | 16 | 19 | 179 | 6 | 26 |
-| RSS + RDF | 381 | 93 | 0 | 75 | 285 | 0 |
-| epub | 147 | 186 | 150 | 92 | 36 | 9 |
+Docling recovers 13% fewer distinct words than Tika from the main file: 4.62M vs 5.30M unique common tokens over 19,990 scored files (tika-eval skipped 10 over its size limit). Per file, Tika has more on 2,587 and docling on 535; 12,423 are tied and 4,445 are empty on both sides. Files docling refused or crashed on count as zero for docling.
+
+| Tika-detected type | Files | Tika (K unique tokens) | docling (K) | Empty on both | Tie | Tika more | docling more |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PDF | 3,133 | 1,610 | 1,383 | 26 | 2,614 | 353 | 140 |
+| doc | 2,635 | 1,301 | 1,282 | 23 | 2,503 | 102 | 7 |
+| xls | 1,348 | 269 | 250 | 26 | 1,196 | 98 | 28 |
+| docx | 1,299 | 473 | 454 | 30 | 1,216 | 52 | 1 |
+| ppt | 959 | 307 | 267 | 11 | 752 | 192 | 4 |
+| html | 631 | 169 | 157 | 11 | 468 | 131 | 21 |
+| text/plain | 511 | 93 | 70 | 51 | 395 | 60 | 5 |
+| xhtml | 460 | 118 | 108 | 2 | 335 | 113 | 10 |
+| odt | 437 | 92 | 82 | 59 | 357 | 19 | 2 |
+| xlsx | 434 | 92 | 79 | 15 | 367 | 46 | 6 |
+| zip | 397 | 2 | 55 | 67 | 185 | 14 | 131 |
+| rtf | 396 | 168 | 141 | 6 | 313 | 74 | 3 |
+| generic XML | 356 | 28 | 0 | 150 | 60 | 146 | 0 |
+| ods | 229 | 16 | 19 | 18 | 179 | 6 | 26 |
+| RSS, RDF, Atom | 557 | 97 | 0 | 54 | 170 | 333 | 0 |
+| epub | 147 | 186 | 150 | 10 | 92 | 36 | 9 |
+| images | 744 | 4.8 | 4.2 | 475 | 223 | 28 | 18 |
+| audio and video | 643 | 1.1 | 6.9 | 422 | 110 | 16 | 95 |
+| archives other than zip | 1,044 | 0.6 | 0 | 809 | 222 | 13 | 0 |
+| unknown (octet-stream) | 809 | 0 | 0 | 809 | 0 | 0 | 0 |
+| everything else | 2,821 | 270 | 111 | 1,371 | 666 | 755 | 29 |
+| **Total** | **19,990** | **5,298** | **4,619** | **4,445** | **12,423** | **2,587** | **535** |
 
 - **Office and PDF:** mostly ties. Where the two differ, Tika usually has more; ppt is the starkest (192 vs 4).
 - **PDF:** the 100 docling timeouts and memory kills count as losses and account for 207K of the 227K-token gap. On the 3,033 PDFs docling completed, the totals are 1,403K vs 1,383K (−1.4%).
 - **zip:** docling's win is an artifact of the record layout. Docling puts zip members into the main record; Tika puts them in separate embedded records, so they appear only in the embedded comparison.
 - **Feeds and XML:** Tika-only, because docling refuses these types.
+- **Audio and video:** docling's Whisper transcripts against Tika's metadata.
+- **Archives other than zip:** near zero on both sides here; Tika's text for these is in embedded records (see Attachments and embedded files), and docling refuses them.
+- **Everything else:** 2,821 files of many smaller types. Tika's lead comes mostly from formats docling has no backend for or refuses, such as mobi, ppsx, Hangul (hwp), Access, WordPerfect, flat ODT, KML and diffs. Email (eml) and CSV are even; pptx favors Tika (33K vs 22K).
+- **Original names only:** the 9,680 files that kept their original extension ran through docling with no input from Tika at all: Tika 2.61M vs docling 2.35M (−10%), Tika more on 976 files, docling on 189. The gap is not an artifact of the added extensions.
 
 ## Attachments and embedded files
 
