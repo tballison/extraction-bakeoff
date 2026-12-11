@@ -13,19 +13,22 @@ Tika regression corpus:
 
 ## Download
 
-The files are in a zip (8 GB) on [Google Drive](https://drive.google.com/file/d/1CqTUtt8wNewUKFUMxyhjlff5Jmo4MuYD/view?usp=sharing).
+The files are in five zips (8 GB in all) attached to the [`data-v1` release](https://github.com/tballison/extraction-bakeoff/releases/tag/data-v1).
+Each zip unzips on its own into the same directory tree, so you can download only the parts you
+need; `PART-N.txt` inside each zip lists its files, and `FILES.txt` lists all 20,000.
+
 The password is `tika-bakeoff-2026`. It is there to keep crawlers, indexers and virus scanners out of
 the archive, not to restrict access.
 
-> [!WARNING]
-> **This is a parser regression corpus. Treat it as hostile.**
->
-> - It deliberately contains malformed, truncated and adversarial files: decompression bombs,
->   malformed archives, and files that hang or crash parsers.
-> - Some bug-tracker attachments and web-crawl files may be real malware.
-> - Extract and process it only in an isolated environment (a VM or container with no access to
->   anything you care about). Do not open the files in desktop applications.
-> - Expect antivirus software to flag or quarantine files once the archive is extracted.
+```bash
+for i in 1 2 3 4 5; do unzip -P tika-bakeoff-2026 -o tika-bakeoff-2026-part$i.zip -d corpus; done
+```
+
+> [!NOTE]
+> This is a parser regression corpus, so it includes malformed and unusual files, some collected
+> because they crashed or hung parsers. Files come from the open web and bug trackers and have not
+> been vetted; antivirus software may flag some of them. A VM or container is a sensible place to
+> work with them.
 
 ## Terms
 
