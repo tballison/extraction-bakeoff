@@ -1,4 +1,4 @@
-# Tika vs docling (December 2026)
+# Tika vs Docling (December 2026)
 
 Retrieval-focused comparison: how much searchable text each tool recovers from 20,000 random files
 (see Data below), scored with tika-eval Compare. Structure (reading order, tables,
@@ -20,7 +20,7 @@ five zips (8 GB in all) on the [`data-v1` release](https://github.com/tballison/
 - Tika: tika-app 4.3.0-SNAPSHOT (commit `6ef8f501b1`), config `../tika/tika-config.json`
   (default parsers plus PDF actions, OOXML deleted/moved-from text and macros; PDF inline images
   and incremental updates off), Tesseract 5.3.4.
-- docling 2.153.0 with all docling-slim format extras, LibreOffice 24.2, Whisper + ffmpeg, CPU
+- Docling 2.153.0 with all docling-slim format extras, LibreOffice 24.2, Whisper + ffmpeg, CPU
   torch. Full environment: `pip-freeze.txt`.
 - tika-eval-app 4.3.0-SNAPSHOT.
 
