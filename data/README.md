@@ -1,6 +1,6 @@
 # Data
 
-`sample20k.txt` lists the 20,000 files used in the docling bakeoff, one path per line, relative to
+`sample20k.txt` lists the 20,000 files used in the Docling bakeoff, one path per line, relative to
 the corpus root. They are the first 20,000 lines of a seeded random draw from the 1.2M-file Apache
 Tika regression corpus:
 
