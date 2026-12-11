@@ -358,7 +358,7 @@ This bakeoff points to concrete work on the Tika side: two capabilities to borro
 | EPUB: malformed XHTML (unquoted attributes, undeclared `&nbsp;`, unbound prefixes) fails the strict XML parser | 9 | Fall back to the HTML parser |
 | EPUB: obfuscated fonts, routine in commercial EPUBs, raise `EncryptedDocumentException` | 6 | Refuse only encrypted content documents, not obfuscated fonts |
 | ods: JDK 25's `jdk.xml.maxGeneralEntitySizeLimit` (100,000) stops parsing on very long attribute values; Tika keeps the text up to that point | 5 | Set the limit in Tika's own XML parser configuration |
-| OCR: Tesseract fails with "read_params_file: Can't open -c" on one GIF | 1 | Check how Tika builds the Tesseract arguments |
+| OCR: Tesseract can't read a slightly malformed GIF that docling OCRs (the accompanying "read_params_file: Can't open -c" messages come from an argument-order bug fixed in TIKA-5065 after this build) | 1 | Re-encode images Tesseract rejects to PNG and retry |
 
 **PDF OCR gaps.** These explain the 23 scanned PDFs where Tika got almost nothing (see Where each tool wins).
 
